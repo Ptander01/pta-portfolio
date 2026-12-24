@@ -560,4 +560,32 @@ export const narratives: Record<string, Narrative> = {
        substance now lives in `method` and `source` on the piece itself, which
        is where every other piece keeps it. */
   },
+
+  /* DRAFT — written by Claude from the viewer's own accuracy notes, NOT yet in
+     Patrick's words. Every figure is from the live viewer's documentation or a
+     run of its line-of-sight tool. The editorial rule above says this file is
+     his writing: rewrite or approve before publishing, then delete this
+     comment. */
+  "pywel-in-relief": {
+    tone: "formal",
+    standfirst:
+      "The in-game map can't tell you how high a peak is, how far a ride really runs, or what you would see from a tower. A terrain model can.",
+    paragraphs: [
+      "Crimson Desert's world, Pywel, ships as 813 terrain height tiles. Each one stores its shape relative to itself, so reading them gives a surface with the right form and no agreed scale or datum. Each tile's vertical scale was recovered from its normal map, and the result is a true-scale model: a 16.1 × 14.6 km window around the playable map in full detail, inside the 25.6 × 37.9 km of terrain the game holds.",
+      "A shape with no datum still has to be proven. Scale was confirmed three independent ways — door meshes come out 2.1 to 2.3 m tall, the terrain grid lines up with object placements at 2.004 m per sample, and object heights match the terrain to within 1%. Absolute height came from the game's 5.8 million placed plants, which stand on its ground: within each 128 m block they agree with the decoded terrain to about half a metre, and sea level sits where underwater plants stop and land plants begin.",
+      "Then a check that never touched the fitting. 289,000 barrels, crates, fences and lamps — objects that played no part in setting the heights — sit a median 0.2 m from the rebuilt surface, three-quarters of them within 3 m. A few tiles on the inland lake's east shore still show steps, and they are left visible rather than smoothed over.",
+      "On top of the surface sit the game's own objects: 2.8 million triangles of buildings coloured from its baked textures, 622,000 trees, its rivers and lakes, and 682 places combined from a player-made atlas and the game's level data. The analysis runs in the browser. Line of sight casts a ray to every 8 m cell within up to 10 km of an observer; from a 40 m tower at Demeniss Castle, 42.3 of the 314 km² around it is in view, about half of it sea.",
+      "The data happens to describe a fantasy world, but the workflow is the one I use on real ground: decode an unfamiliar source, find an independent truth to hold it against, say plainly where it is still wrong, and only then build the interface people will trust.",
+    ],
+    credits: [
+      {
+        label: "Built from",
+        lines: [
+          "813 decoded height tiles · 8 m viewer grid · 2 m imagery",
+          "Validated against 5.8 M placed plants and 289,000 placed objects",
+          "Three.js · two-level shadow maps · OKLab colour ramps",
+        ],
+      },
+    ],
+  },
 };

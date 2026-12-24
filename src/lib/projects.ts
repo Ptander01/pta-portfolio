@@ -1886,6 +1886,48 @@ const RAW_PROJECTS: Omit<Project, "accent">[] = [
     hasInteractive: true,
     hero: true,
   },
+  {
+    id: "pywel-in-relief",
+    index: "51",
+    year: 2026,
+    title: "Pywel in Relief",
+    editorialTitle: ["A fantasy world,", "surveyed like a real one."],
+    subtitle: "Crimson Desert · Decoded Game Terrain · Viewshed · Three.js",
+    category: "Terrain Reconstruction · 3D",
+    /* Environmental · Terrain & Relief keeps it beside Hawai'i and TCF
+       Elevation under one filter. The subject is a game world, but the work —
+       decoding a DEM, fixing its datum, validating it, analysing it — is the
+       terrain work those pieces are filed under. */
+    domain: "environmental",
+    subtype: "Terrain & Relief",
+    description:
+      "The world of Crimson Desert rebuilt as a true-scale 3D terrain model from the game's own files: 813 height tiles decoded, each tile's vertical scale recovered from its normal map, under imagery rendered from the game's own ground colour. A 16.1 × 14.6 km window in full detail inside the 25.6 × 37.9 km world, with the game's buildings, trees and water placed on it, and 682 searchable places.",
+    insight:
+      "Fitting and checking used different evidence. The plants set the heights; the barrels, crates and fences only got to grade them. A check built from the same data as the fit can't fail, so it can't tell you anything — and a model of a world nobody can survey needs a check that could have failed.",
+    method:
+      "Line of sight casts a ray from the observer to every 8 m cell within 2–10 km — a 10 km sweep runs in about a fifth of a second in the browser — and reports visible land and sea. A 40 m tower at Demeniss Castle sees 42.3 km² of the 314 km² around it. Slope, aspect and hypsometric tints are computed in the page from the same 8 m grid, with colour ramps interpolated in OKLab. Shadows use two shadow maps — one for the whole terrain and a sharp one, 0.2–1.5 m per pixel, around the view. A story mode flies the main questline with spoiler fog over regions not yet reached. The cover is AI-generated art of the model as a museum relief; the frames after it are renders of the model itself, the capital first as a tilt-shift miniature.",
+    image: "/images/work/pywel-relief-cover.webp",
+    /* Cover art leads (the S-11 rule), then three real captures. The cover is
+       AI-generated (Gemini) from a render of the model, a museum relief model
+       that does not exist. The three after it are renders of the live viewer
+       itself: the capital as a tilt-shift miniature, the viewshed from its
+       tower, then the whole terrain. Keep that order so the claim the cover
+       makes is proven by the frames behind it. */
+    images: [
+      "/images/work/pywel-relief-cover.webp",
+      "/images/work/pywel-relief.webp",
+      "/images/work/pywel-relief-2.webp",
+      "/images/work/pywel-relief-3.webp",
+    ],
+    imageCrop: "center",
+    link: "https://claude.ai/artifact/GLpU2o37c1cw3fN95CYnsZ",
+    source:
+      "Data: Crimson Desert game files (Pearl Abyss) · Personal fan project, not affiliated with Pearl Abyss",
+    tags: ["Three.js", "WebGL", "DEM", "Viewshed", "Game Data"],
+    tech: ["gis", "webgl3d", "dataviz", "analytics"],
+    hasStatic: true,
+    hasInteractive: true,
+  },
 ];
 
 /** Domain order: broadly newest-first, with the tie among 2026 broken
